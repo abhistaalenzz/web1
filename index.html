@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Pasien - Rumah Sakit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 min-h-screen py-8 px-4">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-white mb-2">Sistem Pendaftaran Pasien</h1>
+            <p class="text-slate-400">Ponkesdes Dau</p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-slate-800 rounded-xl shadow-lg p-6 md:p-8 mb-8">
+            <h2 class="text-xl font-semibold text-white mb-6">Form Pendaftaran</h2>
+            
+            <form id="formPendaftaran" class="space-y-4">
+                <!-- Row 1: No Reg & Tanggal -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-300 text-sm font-medium mb-2">Nomor Registrasi</label>
+                        <input type="text" id="noReg" readonly 
+                            class="w-full px-4 py-2 bg-slate-700 text-slate-400 rounded-lg focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 text-sm font-medium mb-2">Tanggal Daftar</label>
+                        <input type="text" id="tanggal" readonly 
+                            class="w-full px-4 py-2 bg-slate-700 text-slate-400 rounded-lg focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Row 2: Nama & NIK -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-300 text-sm font-medium mb-2">Nama Lengkap <span class="text-red-500">*</span></label>
+                        <input type="text" id="nama" required 
+                            class="w-full px-4 py-2 bg-slate-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        <p class="text-red-500 text-xs mt-1 hidden" id="errorNama">Nama wajib diisi</p>
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 text-sm font-medium mb-2">NIK (16 digit) <span class="text-red-500">*</span></label>
+                        <input type="text" id="nik" maxlength="16" required 
+                            class="w-full px-4 py-2 bg-slate-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        <p class="text-red-500 text-xs mt-1 hidden" id="errorNik">NIK harus 16 digit angka</p>
+                    </div>
+                </div>
+
+                <!-- Row 3: Tanggal Lahir & Umur -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-300 text-sm font-medium mb-2">Tanggal Lahir <span class="text-red-500">*</span></label>
+                        <input type="date" id="tglLahir" required 
+                            class="w-full px-4 py-2 bg-slate-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 text-sm font-medium mb-2">Umur</label>
+                        <input type="text" id="umur" readonly 
+                            class="w-full px-4 py-2 bg-slate-700 text-slate-400 rounded-lg focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Row 4: Jenis Kelamin & No HP -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-300 text-sm font-medium mb-2">Jenis Kelamin <span class="text-red-500">*</span></label>
+                        <select id="jk" required 
+                            class="w-full px-4 py-2 bg-slate-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <option value="">Pilih Jenis Kelamin</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 text-sm font-medium mb-2">No HP <span class="text-red-500">*</span></label>
+                        <input type="text" id="hp" required 
+                            class="w-full px-4 py-2 bg-slate-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        <p class="text-red-500 text-xs mt-1 hidden" id="errorHp">No HP minimal 10 digit angka</p>
+                    </div>
+                </div>
+
+                <!-- Row 5: Alamat -->
+                <div>
+                    <label class="block text-slate-300 text-sm font-medium mb-2">Alamat <span class="text-red-500">*</span></label>
+                    <textarea id="alamat" rows="3" required 
+                        class="w-full px-4 py-2 bg-slate-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+                </div>
+
+                <!-- Row 6: Poli & Dokter -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-300 text-sm font-medium mb-2">Poli Tujuan <span class="text-red-500">*</span></label>
+                        <select id="poli" required 
+                            class="w-full px-4 py-2 bg-slate-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <option value="">Pilih Layanan</option>
+                            <option value="Imunisasi">Imunisasi</option>
+                            <option value="Cek Gula Darah">Cek Gula Darah</option>
+                            <option value="Cek Asam Urat">Cek Asam Urat</option>
+                            <option value="Sakit Biasa">Sakit Biasa</option>
+                            <option value="Umum">Umum</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 text-sm font-medium mb-2">Bidan <span class="text-red-500">*</span></label>
+                        <select id="bidan" required 
+                            class="w-full px-4 py-2 bg-slate-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <option value="">Pilih Layanan Terlebih Dahulu</option>
+                            <option value="Bidan">Bidan</option>
+                            <option value="Asisten Bidan">Asisten Bidan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 7: Jenis Pasien & Jadwal -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-300 text-sm font-medium mb-2">Jenis Pasien <span class="text-red-500">*</span></label>
+                        <select id="jenis" required 
+                            class="w-full px-4 py-2 bg-slate-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <option value="">Pilih Jenis Pasien</option>
+                            <option value="BPJS">BPJS</option>
+                            <option value="Umum">Umum</option>
+                            <option value="Asuransi">Asuransi</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 text-sm font-medium mb-2">Jadwal Kunjungan <span class="text-red-500">*</span></label>
+                        <input type="date" id="jadwal" required 
+                            class="w-full px-4 py-2 bg-slate-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    </div>
+                </div>
+
+                <!-- Row 8: Keluhan -->
+                <div>
+                    <label class="block text-slate-300 text-sm font-medium mb-2">Keluhan Utama <span class="text-red-500">*</span></label>
+                    <textarea id="keluhan" rows="3" required 
+                        class="w-full px-4 py-2 bg-slate-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                    <button type="submit" 
+                        class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 shadow-lg">
+                        Simpan Pendaftaran
+                    </button>
+                    <button type="button" id="btnReset" 
+                        class="flex-1 bg-slate-600 hover:bg-slate-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200">
+                        Reset
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Riwayat Pendaftaran -->
+        <div class="bg-slate-800 rounded-xl shadow-lg p-6 md:p-8">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+                <h2 class="text-xl font-semibold text-white">Riwayat Pendaftaran</h2>
+                <div class="flex gap-2">
+                    <button id="btnExport" 
+                        class="bg-green-600 hover:bg-green-700 text-white text-sm font-semibold py-2 px-4 rounded-lg transition duration-200">
+                        Export CSV
+                    </button>
+                    <button id="btnHapusSemua" 
+                        class="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold py-2 px-4 rounded-lg transition duration-200">
+                        Hapus Semua
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="text-xs text-slate-300 uppercase bg-slate-700">
+                        <tr>
+                            <th class="px-4 py-3">No Reg</th>
+                            <th class="px-4 py-3">Nama</th>
+                            <th class="px-4 py-3">Poli</th>
+                            <th class="px-4 py-3">Dokter</th>
+                            <th class="px-4 py-3">Jadwal</th>
+                            <th class="px-4 py-3">Jenis</th>
+                            <th class="px-4 py-3">Tanggal</th>
+                            <th class="px-4 py-3">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody" class="text-slate-300">
+                        <tr>
+                            <td colspan="8" class="px-4 py-8 text-center text-slate-500">Belum ada data pendaftaran</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="hidden fixed top-4 right-4 max-w-sm bg-slate-800 border-l-4 rounded-lg shadow-lg p-4 z-50">
+        <p id="notifMessage" class="text-white"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
